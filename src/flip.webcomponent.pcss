@@ -1,0 +1,74 @@
+/*
+ * `--flip-flipped` counts half-turns: even values show the front, odd ones the back.
+ * Toggling 0 <-> 1 flips back and forth; incrementing keeps rotating in the same direction.
+ */
+:host {
+  --flip-flipped-local: var(--flip-flipped, 0);
+  --flip-duration-front-to-back-local: var(--flip-duration-front-to-back, 0.6s);
+  --flip-duration-back-to-front-local: var(--flip-duration-back-to-front, 0.6s);
+  --flip-timing-function-local: var(--flip-timing-function, ease);
+  --flip-perspective-local: var(--flip-perspective, 62.5rem);
+
+  /* the transition duration of the *destination* state is used, so pick it based on where we are heading */
+  --flip-parity-local: mod(var(--flip-flipped-local), 2);
+  --flip-to-back-share-local: calc(var(--flip-duration-front-to-back-local) * var(--flip-parity-local));
+  --flip-to-front-share-local: calc(var(--flip-duration-back-to-front-local) * (1 - var(--flip-parity-local)));
+  --flip-duration-local: calc(var(--flip-to-back-share-local) + var(--flip-to-front-share-local));
+  --flip-angle-local: calc(var(--flip-flipped-local) * 180deg);
+
+  display: block;
+}
+
+.flipper {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  perspective: var(--flip-perspective-local);
+}
+
+/*
+ * Both faces share one grid cell, so the card takes the size of the larger face without absolute positioning.
+ * No `transform-style: preserve-3d` here: the slotted content must be flattened into the face, otherwise
+ * `backface-visibility` only hides the (empty) face box and both contents end up z-fighting in the same plane.
+ */
+.face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  transition-property: transform;
+  transition-duration: var(--flip-duration-local);
+  transition-timing-function: var(--flip-timing-function-local);
+}
+
+.front {
+  transform: rotateY(var(--flip-angle-local));
+}
+
+.back {
+  transform: rotateY(calc(var(--flip-angle-local) - 180deg));
+}
+
+/* disabled: pinned to the front face, ignoring --flip-flipped, and no transition */
+:host([disabled]) {
+  --flip-flipped-local: 0;
+}
+
+:host([disabled]) .face {
+  transition: none;
+}
+
+:host([orientation='vertical']) .front {
+  transform: rotateX(var(--flip-angle-local));
+}
+
+:host([orientation='vertical']) .back {
+  transform: rotateX(calc(var(--flip-angle-local) - 180deg));
+}
+
+:export {
+  /* stylelint-disable property-no-unknown -- ICSS exports, consumed as typed variable names */
+  variables-flip-flipped: --flip-flipped;
+  variables-flip-duration-front-to-back: --flip-duration-front-to-back;
+  variables-flip-duration-back-to-front: --flip-duration-back-to-front;
+  variables-flip-timing-function: --flip-timing-function;
+  variables-flip-perspective: --flip-perspective;
+}

@@ -1,0 +1,45 @@
+:host {
+  --card-spacing-local: var(--demo-spacing, 0.5rem);
+  --card-width-local: var(--demo-card-width, 20ch);
+  --card-height-local: var(--demo-card-height, 12rem);
+
+  display: flex;
+  flex-direction: column;
+  width: var(--card-width-local);
+  gap: calc(var(--card-spacing-local) * 2);
+  cursor: pointer;
+}
+
+.heading {
+  margin: 0;
+}
+
+.flip {
+  width: var(--card-width-local);
+  height: var(--card-height-local);
+}
+
+.face {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: var(--card-spacing-local);
+  padding: calc(var(--card-spacing-local) * 2);
+  box-sizing: border-box;
+  color: white;
+  text-align: center;
+}
+
+.front {
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+}
+
+.back {
+  background: linear-gradient(135deg, #db2777, #f59e0b);
+}
+
+/* the slotted back content lives in the consumer's tree but is styled here, from the card that owns the disabled state */
+:host([disabled]) ::slotted([slot='back']) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

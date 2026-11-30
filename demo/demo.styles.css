@@ -1,0 +1,21 @@
+:root {
+  --demo-spacing: 0.5rem;
+  --demo-card-width: 20ch;
+  --demo-card-height: 12rem;
+
+  font-family: system-ui, sans-serif;
+}
+
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--demo-spacing) * 4);
+  padding: calc(var(--demo-spacing) * 4);
+}
+
+/* css variables inherit through the card's shadow root down to the flip */
+.slow {
+  --flip-duration-front-to-back: 1.5s;
+  --flip-duration-back-to-front: 0.3s;
+  --flip-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}

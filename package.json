@@ -1,0 +1,45 @@
+{
+  "name": "@enhanced-dom/flip",
+  "version": "0.1.0",
+  "description": "Webcomponent which can be used to flip between two children",
+  "repository": "https://github.com/enhanced-dom/flip.git",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "configure-claude": "@enhanced-dom-claude --configs react code agent rtk devcontainer caveman-lite",
+    "configure-lint": "@enhanced-dom-fallow --gitignore --entry 'test/**/*.test.ts' && @enhanced-dom-npmrc --gitignore && @enhanced-dom-nvmrc --gitignore && @enhanced-dom-husky --gitignore",
+    "configure-build": "@enhanced-dom-bootstrap-tsconfig --type=browser",
+    "prepare": "npm run configure-lint && npm run configure-claude && npm run configure-build",
+    "package": "cd dist && npm pack",
+    "prebuild": "rimraf dist/*",
+    "build": "tsc -p ./tsconfig.json && webpack --config typed-styles.config.mjs",
+    "typecheck": "tsc -p ./tsconfig.json --noEmit",
+    "postbuild": "tsc-esm-fix --tsconfig=./tsconfig.json && copyfiles LICENSE.md README.md dist && @enhanced-dom-copy-packagejson",
+    "lint": "eslint src/** test/** --fix --config eslint.config.mjs && stylelint --fix --config stylelint.config.mjs src/**/*.pcss",
+    "css": "webpack --config typed-styles.config.mjs --watch --mode=none",
+    "demo": "webpack serve --config ./demo/webpack.config.mjs",
+    "docs": "webpack build --config ./demo/webpack.config.mjs --mode=production",
+    "docs:analyze": "webpack build --config ./demo/webpack.config.mjs --mode=production --env analyze",
+    "test": "jest --config test/jest.config.mjs --runInBand"
+  },
+  "keywords": [],
+  "author": "CD9B4A105290E17E0948E021DF4105107C88693C59C0B891CCC08366C51AEA990902A6A156AC87D88A2FC41422A5E1C3C4071F251F19441C4516000EC25F87DF",
+  "license": "MIT",
+  "dependencies": {
+    "@enhanced-dom/css": "^0.5.0",
+    "@enhanced-dom/webcomponent": "^0.5.0"
+  },
+  "devDependencies": {
+    "@enhanced-dom/babel": "^0.3.0",
+    "@enhanced-dom/build": "^0.3.4",
+    "@enhanced-dom/claude": "^0.3.2",
+    "@enhanced-dom/jest": "^0.3.0",
+    "@enhanced-dom/lint": "^0.4.3",
+    "@enhanced-dom/webpack": "^0.5.3",
+    "@types/node": "^22.20.5"
+  },
+  "engines": {
+    "node": ">=22.23.2",
+    "npm": ">=12"
+  }
+}
